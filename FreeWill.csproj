@@ -1,0 +1,177 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <LangVersion>11</LangVersion>
+    <AssemblyName>FreeWill</AssemblyName>
+    <RootNamespace>FreeWill</RootNamespace>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <EnableDefaultCompileItems>true</EnableDefaultCompileItems>
+
+    <!-- Output directly to Timberborn Mods folder -->
+    <ModOutputPath>$(USERPROFILE)\Documents\Timberborn\Mods\FreeWill</ModOutputPath>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <!-- Game DLL location -->
+    <GameManagedDir>C:\Program Files (x86)\Steam\steamapps\common\Timberborn\Timberborn_Data\Managed</GameManagedDir>
+    <!-- Workshop mods location -->
+    <WorkshopDir>C:\Program Files (x86)\Steam\steamapps\workshop\content\1062090</WorkshopDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="BepInEx.AssemblyPublicizer.MSBuild" Version="0.4.3" PrivateAssets="all" />
+    <PackageReference Include="System.Collections.Immutable" Version="9.0.0" PrivateAssets="all" />
+  </ItemGroup>
+
+  <!-- Game DLL references (publicized for internal access) -->
+  <ItemGroup>
+    <Reference Include="Timberborn.WorkSystem" Publicize="true">
+      <HintPath>$(GameManagedDir)\Timberborn.WorkSystem.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Timberborn.BehaviorSystem" Publicize="true">
+      <HintPath>$(GameManagedDir)\Timberborn.BehaviorSystem.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Timberborn.BeaverBehavior" Publicize="true">
+      <HintPath>$(GameManagedDir)\Timberborn.BeaverBehavior.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Timberborn.Wellbeing" Publicize="true">
+      <HintPath>$(GameManagedDir)\Timberborn.Wellbeing.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Timberborn.NeedSystem" Publicize="true">
+      <HintPath>$(GameManagedDir)\Timberborn.NeedSystem.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Timberborn.NeedBehaviorSystem" Publicize="true">
+      <HintPath>$(GameManagedDir)\Timberborn.NeedBehaviorSystem.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Timberborn.WorkSystemUI" Publicize="true">
+      <HintPath>$(GameManagedDir)\Timberborn.WorkSystemUI.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Timberborn.BaseComponentSystem" Publicize="true">
+      <HintPath>$(GameManagedDir)\Timberborn.BaseComponentSystem.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Timberborn.EntitySystem" Publicize="true">
+      <HintPath>$(GameManagedDir)\Timberborn.EntitySystem.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Timberborn.Characters" Publicize="true">
+      <HintPath>$(GameManagedDir)\Timberborn.Characters.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Timberborn.ModManagerScene" Publicize="true">
+      <HintPath>$(GameManagedDir)\Timberborn.ModManagerScene.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Timberborn.SingletonSystem" Publicize="true">
+      <HintPath>$(GameManagedDir)\Timberborn.SingletonSystem.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Timberborn.TimeSystem" Publicize="true">
+      <HintPath>$(GameManagedDir)\Timberborn.TimeSystem.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Timberborn.Localization" Publicize="true">
+      <HintPath>$(GameManagedDir)\Timberborn.Localization.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Timberborn.CoreUI" Publicize="true">
+      <HintPath>$(GameManagedDir)\Timberborn.CoreUI.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Timberborn.Common" Publicize="true">
+      <HintPath>$(GameManagedDir)\Timberborn.Common.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Timberborn.NeedSpecs" Publicize="true">
+      <HintPath>$(GameManagedDir)\Timberborn.NeedSpecs.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Timberborn.GameDistricts" Publicize="true">
+      <HintPath>$(GameManagedDir)\Timberborn.GameDistricts.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Timberborn.Reproduction" Publicize="true">
+      <HintPath>$(GameManagedDir)\Timberborn.Reproduction.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Timberborn.WorkerTypes" Publicize="true">
+      <HintPath>$(GameManagedDir)\Timberborn.WorkerTypes.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Timberborn.TickSystem" Publicize="true">
+      <HintPath>$(GameManagedDir)\Timberborn.TickSystem.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Timberborn.Modding" Publicize="true">
+      <HintPath>$(GameManagedDir)\Timberborn.Modding.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Timberborn.SettingsSystem" Publicize="true">
+      <HintPath>$(GameManagedDir)\Timberborn.SettingsSystem.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+
+    <!-- Bindito (DI framework) -->
+    <Reference Include="Bindito.Core" Publicize="true">
+      <HintPath>$(GameManagedDir)\Bindito.Core.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+
+    <!-- Unity -->
+    <Reference Include="UnityEngine.CoreModule">
+      <HintPath>$(GameManagedDir)\UnityEngine.CoreModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.UIElementsModule">
+      <HintPath>$(GameManagedDir)\UnityEngine.UIElementsModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.TextRenderingModule">
+      <HintPath>$(GameManagedDir)\UnityEngine.TextRenderingModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+
+    <!-- Harmony -->
+    <Reference Include="0Harmony">
+      <HintPath>$(WorkshopDir)\3284904751\0Harmony.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+
+    <!-- ModSettings -->
+    <Reference Include="ModSettings.Core" Publicize="true">
+      <HintPath>$(WorkshopDir)\3283831040\version-1.0\Scripts\ModSettings.Core.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="ModSettings.Common" Publicize="true">
+      <HintPath>$(WorkshopDir)\3283831040\version-1.0\Scripts\ModSettings.Common.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <!-- Copy output DLL to Mods folder after build -->
+  <Target Name="CopyToModsFolder" AfterTargets="Build">
+    <MakeDir Directories="$(ModOutputPath)\Scripts" />
+    <Copy SourceFiles="$(OutputPath)FreeWill.dll" DestinationFolder="$(ModOutputPath)\Scripts" />
+  </Target>
+
+  <!-- Copy manifest and localizations -->
+  <Target Name="CopyModAssets" AfterTargets="Build">
+    <Copy SourceFiles="manifest.json" DestinationFolder="$(ModOutputPath)" />
+    <Copy SourceFiles="@(LocalizationFiles)" DestinationFolder="$(ModOutputPath)\Localizations" />
+  </Target>
+
+  <ItemGroup>
+    <LocalizationFiles Include="Localizations\*.csv" />
+  </ItemGroup>
+
+</Project>

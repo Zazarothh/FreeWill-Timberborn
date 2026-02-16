@@ -1,0 +1,17 @@
+{
+  "Name": "Free Will",
+  "Version": "0.8.1",
+  "Id": "FreeWill",
+  "MinimumGameVersion": "1.0.7.0",
+  "Description": "Replaces the fixed work schedule with wellbeing-driven behavior. Beavers work when happy, and take care of themselves when they're not. Control a single global Wellbeing Target via Mod Settings.",
+  "RequiredMods": [
+    {
+      "Id": "Harmony",
+      "MinimumVersion": "2.3.3"
+    },
+    {
+      "Id": "eMka.ModSettings",
+      "MinimumVersion": "1.0.5.0"
+    }
+  ]
+}

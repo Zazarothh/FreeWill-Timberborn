@@ -1,0 +1,6 @@
+ID,Text,Comment
+Work.WorkingHoursTooltip,"Free Will is active. No fixed schedule — beavers work until a need gets low, handle it, then return to work. Sleep and other needs are driven purely by need level, not time of day.",Overrides vanilla working hours tooltip
+FreeWill.Settings.NeedThreshold,Need Threshold,Settings slider label
+FreeWill.Settings.NeedThresholdTooltip,"When Hunger, Thirst, or Sleep drops below this % of max, beavers stop working to take care of themselves. Higher = more breaks, lower = more work. Default: 30%.",Settings slider tooltip
+FreeWill.Settings.GuaranteedBreeding,Guaranteed Breeding,Settings toggle label
+FreeWill.Settings.GuaranteedBreedingTooltip,"When enabled, breeding always succeeds when 2+ adults are in a dwelling with a free child slot. The normal 18.75% chance and critical needs checks are bypassed.",Settings toggle tooltip

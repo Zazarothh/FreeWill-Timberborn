@@ -1,0 +1,28 @@
+# Build results
+[Bb]in/
+[Oo]bj/
+
+# Visual Studio files
+.vs/
+*.user
+*.suo
+*.userprefs
+
+# JetBrains Rider
+.idea/
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# Unity/Modding specific
+# Ignore any publicized DLLs if they were placed in the project root
+# (In this project they are in obj/, but good to be safe)
+*.dll
+!FreeWill/bin/**/*.dll # Keep our own dlls if we want to release? No, usually we don't commit bin.
+
+# NuGet
+packages/
+project.assets.json
+*.nuget.g.props
+*.nuget.g.targets
